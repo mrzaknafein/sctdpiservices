@@ -9,6 +9,7 @@
 config.json
 .vds-release-state.json
 *.bat
+!Kur_ve_Calistir.bat
 *.cmd
 *.log
 *.tmp

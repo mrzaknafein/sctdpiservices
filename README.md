@@ -21,14 +21,26 @@ Türkiye'deki internet servis sağlayıcıları (Kablonet, TurkNet, Türk Teleko
 
 ---
 
-## 🛠️ Temiz Kurulum & Kaynak Koddan Derleme
+## 🚀 Tek Tıkla Kurulum (Önerilen)
 
-> **Not:** Bu depo güvenlik ve şeffaflık gereği derlenmiş `.exe` veya üçüncü parti ikili dosyaları içermez. Derleme sırasında resmi `ValdikSS/GoodbyeDPI` dosyalarını yerel bilgisayarınızdan kendiniz gömersiniz.
+> **Not:** Bu depo güvenlik ve şeffaflık gereği derlenmiş `.exe` veya üçüncü parti ikili dosyaları içermez. `Kur_ve_Calistir.bat`, resmi `ValdikSS/GoodbyeDPI v0.2.3rc3-2` arşivini **SHA-256 doğrulamasıyla** indirir, yerel `.NET Framework 4.x` (`csc.exe`) ile tek `.exe` olarak derler ve uygulamayı başlatır.
+
+1. Depoyu indirin (`Code` → `Download ZIP` veya `git clone https://github.com/mrzaknafein/sctdpiservices.git`).
+2. Klasör içindeki **`Kur_ve_Calistir.bat`** dosyasına çift tıklayın.
+   - `goodbyedpi/` klasörü yoksa resmi `ValdikSS/GoodbyeDPI v0.2.3rc3-2` paketi otomatik indirilir ve SHA-256 özeti doğrulanır.
+   - `sctdpiservices.exe` derlenir, Yönetici (UAC) izniyle başlatılır ve kurulum penceresi otomatik kapanır.
+   - Sistem tepsisi ikonuna **sol tık** ile kompakt kontrol panelini açıp kapatabilirsiniz.
+   - Panel içindeki **Bilgisayar açılışında otomatik başlat** anahtarını açtığınızda UAC penceresi çıkmadan açılışta başlar.
+   - Çıkarken sağ üstteki **Kapatıp Çık** butonu arka plandaki `goodbyedpi.exe` sürecini temizce sonlandırır.
+
+---
+
+## 🛠️ Manuel Kurulum & Kaynak Koddan Derleme
 
 ### 1. Gereksinimler
 - Windows 10 veya Windows 11 (x64 / x86)
 - Yerleşik `.NET Framework 4.x` (`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe` — tüm güncel Windows kurulumlarında hazır gelir)
-- Resmi [ValdikSS/GoodbyeDPI v0.2.3rc3-2](https://github.com/ValdikSS/GoodbyeDPI/releases) arşivi
+- Resmi [ValdikSS/GoodbyeDPI v0.2.3rc3-2](https://github.com/ValdikSS/GoodbyeDPI/releases/tag/0.2.3rc3) arşivi *(veya `-AutoDownload` parametresi)*
 
 ### 2. Adım Adım Kurulum
 
@@ -38,28 +50,13 @@ Türkiye'deki internet servis sağlayıcıları (Kablonet, TurkNet, Türk Teleko
    cd sctdpiservices
    ```
 
-2. Resmi [GoodbyeDPI v0.2.3rc3-2](https://github.com/ValdikSS/GoodbyeDPI/releases) sürümünü indirip proje klasörü içine `goodbyedpi` adıyla çıkarın (içinde `x86_64\` ve `x86\` klasörleri olmalı):
-   ```text
-   sctdpiservices/
-   ├── build.ps1
-   ├── sctdpiservices.cs
-   ├── blacklist.txt
-   ├── app.manifest
-   └── goodbyedpi/
-       ├── x86_64/ (goodbyedpi.exe, WinDivert.dll, WinDivert64.sys)
-       └── x86/    (goodbyedpi.exe, WinDivert.dll, WinDivert32.sys, WinDivert64.sys)
-   ```
-   *(Alternatif olarak klasörü farklı bir konumda tutup `.\build.ps1 -EngineRoot "C:\yol\goodbyedpi-0.2.3rc3-2"` veya `$env:GOODBYEDPI_DIR` ile verebilirsiniz.)*
-
-3. Tek `.exe` çıktısını derleyin:
+2. Tek `.exe` çıktısını derleyin (GoodbyeDPI eksikse otomatik indirip SHA-256 doğrular):
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -AutoDownload
    ```
+   *(İsterseniz resmi [GoodbyeDPI v0.2.3rc3-2](https://github.com/ValdikSS/GoodbyeDPI/releases/tag/0.2.3rc3) sürümünü elle indirip `.\goodbyedpi\` klasörüne çıkarabilir veya `-EngineRoot "C:\yol\goodbyedpi-0.2.3rc3-2"` / `$env:GOODBYEDPI_DIR` ile gösterebilirsiniz.)*
 
-4. Oluşan `sctdpiservices.exe` dosyasını **Yönetici olarak** çalıştırın (WinDivert sürücüsü için yönetici yetkisi gereklidir).
-   - Sistem tepsisi ikonuna **sol tık** ile kompakt kontrol panelini açıp kapatabilirsiniz.
-   - Panel içindeki **Bilgisayar açılışında otomatik başlat** anahtarını açtığınızda UAC penceresi çıkmadan açılışta başlar.
-   - Çıkarken sağ üstteki **Kapatıp Çık** butonu arka plandaki `goodbyedpi.exe` sürecini temizce sonlandırır.
+3. Oluşan `sctdpiservices.exe` dosyasını **Yönetici olarak** çalıştırın (WinDivert sürücüsü için yönetici yetkisi gereklidir).
 
 ---
 
