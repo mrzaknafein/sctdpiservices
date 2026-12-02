@@ -1,0 +1,26 @@
+# Compiled binaries & backups
+*.exe
+*.exe.old*
+*.dll
+*.sys
+*.pdb
+
+# Local user config & deployment artifacts
+config.json
+.vds-release-state.json
+*.bat
+*.cmd
+*.log
+*.tmp
+
+# Local GoodbyeDPI engine directories (downloaded separately by user)
+goodbyedpi/
+goodbyedpi-*/
+engine/
+
+# IDE & build artifacts
+.vs/
+bin/
+obj/
+.DS_Store
+Thumbs.db

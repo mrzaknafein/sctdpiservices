@@ -1,0 +1,17 @@
+{
+  "version": "2.2.3",
+  "buildId": "20261202_github_oss_v1",
+  "releasedAt": "2026-12-02T21:00:00.000Z",
+  "notes": "v2.2.3 — Açık Kaynak GitHub Dağıtımı & Temiz Yerel Derleme",
+  "changelog": [
+    "Varsayılan kaynak tabanlı güncelleme adresi resmi GitHub deposuna (raw.githubusercontent.com) geçirildi; kişisel sunucu ve yerel yollar tamamen kaldırıldı.",
+    "Uzak tanı sunucusu yapılandırılmadığında tanı raporları gizlilik gereği dışarı gönderilmez, yerel panoya kopyalanır.",
+    "build.ps1 harici -EngineRoot veya GOODBYEDPI_DIR ile temiz kurulum/derleme destekler."
+  ],
+  "hashes": {
+    "sctdpiservices.cs": "1d9e461ff4cd30ac847b0082fee856cce4806ca01de083b7af8b7827f605caef",
+    "blacklist.txt": "4e2ccff08f862c264f1f61ae0319f9527105cdb5984ba7ec51b34010be0b8d4d",
+    "app.manifest": "3436d8c13ebb6e52afbe25afe2f4e382575c2cf00f311cc467ed6792a69a6bc2",
+    "RULES.md": "96dba067ee78f3e801c1a85585d84b227bd8a3fd240d9e74e995d0c1e50a4735"
+  }
+}
