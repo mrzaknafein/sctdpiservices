@@ -1,0 +1,8 @@
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+*.cs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+blacklist.txt text eol=lf
+app.manifest text eol=lf
